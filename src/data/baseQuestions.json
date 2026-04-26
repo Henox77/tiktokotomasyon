@@ -1,0 +1,212 @@
+[
+  {
+    "id": "base-001",
+    "question": "Turkiye'nin baskenti neresidir?",
+    "options": ["Istanbul", "Ankara", "Izmir", "Bursa"],
+    "correctIndex": 1,
+    "category": "Genel Kultur"
+  },
+  {
+    "id": "base-002",
+    "question": "Dunya'nin en buyuk okyanusu hangisidir?",
+    "options": ["Atlas Okyanusu", "Hint Okyanusu", "Pasifik Okyanusu", "Arktik Okyanusu"],
+    "correctIndex": 2,
+    "category": "Cografya"
+  },
+  {
+    "id": "base-003",
+    "question": "Bir yilda kac ay vardir?",
+    "options": ["10", "11", "12", "13"],
+    "correctIndex": 2,
+    "category": "Genel"
+  },
+  {
+    "id": "base-004",
+    "question": "Su H2O formulu ile bilinen madde hangisidir?",
+    "options": ["Tuz", "Su", "Oksijen", "Karbondioksit"],
+    "correctIndex": 1,
+    "category": "Bilim"
+  },
+  {
+    "id": "base-005",
+    "question": "FIFA Dunya Kupasi kac yilda bir duzenlenir?",
+    "options": ["2", "3", "4", "5"],
+    "correctIndex": 2,
+    "category": "Spor"
+  },
+  {
+    "id": "base-006",
+    "question": "Pi sayisinin yaklasik degeri hangisidir?",
+    "options": ["2.14", "3.14", "4.13", "1.34"],
+    "correctIndex": 1,
+    "category": "Matematik"
+  },
+  {
+    "id": "base-007",
+    "question": "Turkiye'nin plaka kodu 34 olan sehri hangisidir?",
+    "options": ["Ankara", "Istanbul", "Izmir", "Antalya"],
+    "correctIndex": 1,
+    "category": "Genel Kultur"
+  },
+  {
+    "id": "base-008",
+    "question": "Aşağıdakilerden hangisi bir programlama dili degildir?",
+    "options": ["JavaScript", "Python", "HTML", "Go"],
+    "correctIndex": 2,
+    "category": "Teknoloji"
+  },
+  {
+    "id": "base-009",
+    "question": "Ay, Dunya'nin etrafinda yaklasik kac gunde dolanir?",
+    "options": ["7", "14", "27", "365"],
+    "correctIndex": 2,
+    "category": "Bilim"
+  },
+  {
+    "id": "base-010",
+    "question": "Turkiye'de para birimi nedir?",
+    "options": ["Euro", "Dolar", "Turk Lirasi", "Sterlin"],
+    "correctIndex": 2,
+    "category": "Genel"
+  },
+  {
+    "id": "base-011",
+    "question": "Dunya'nin en uzun nehri olarak yaygin kabul edilen nehir hangisidir?",
+    "options": ["Nehir Kizilirmak", "Nehir Tuna", "Nehir Nil", "Nehir Fırat"],
+    "correctIndex": 2,
+    "category": "Cografya"
+  },
+  {
+    "id": "base-012",
+    "question": "Asagidakilerden hangisi bir memeli hayvandir?",
+    "options": ["Timsah", "Yarasa", "Kurbağa", "Kertenkele"],
+    "correctIndex": 1,
+    "category": "Biyoloji"
+  },
+  {
+    "id": "base-013",
+    "question": "Istiklal Marsi'nin yazari kimdir?",
+    "options": ["Nazim Hikmet", "Mehmet Akif Ersoy", "Yahya Kemal", "Orhan Veli"],
+    "correctIndex": 1,
+    "category": "Tarih"
+  },
+  {
+    "id": "base-014",
+    "question": "Bir ucgenin ic acilari toplami kactir?",
+    "options": ["90", "180", "270", "360"],
+    "correctIndex": 1,
+    "category": "Matematik"
+  },
+  {
+    "id": "base-015",
+    "question": "Asagidakilerden hangisi bir web tarayicidir?",
+    "options": ["Linux", "Chrome", "Ubuntu", "MySQL"],
+    "correctIndex": 1,
+    "category": "Teknoloji"
+  },
+  {
+    "id": "base-016",
+    "question": "Turkiye'nin en kalabalik sehri hangisidir?",
+    "options": ["Ankara", "Istanbul", "Izmir", "Bursa"],
+    "correctIndex": 1,
+    "category": "Genel Kultur"
+  },
+  {
+    "id": "base-017",
+    "question": "Asagidakilerden hangisi bir gezegen degildir?",
+    "options": ["Mars", "Venus", "Ay", "Jupiter"],
+    "correctIndex": 2,
+    "category": "Astronomi"
+  },
+  {
+    "id": "base-018",
+    "question": "Gunes hangi yonde dogar?",
+    "options": ["Bati", "Kuzey", "Dogu", "Guney"],
+    "correctIndex": 2,
+    "category": "Genel"
+  },
+  {
+    "id": "base-019",
+    "question": "Asagidakilerden hangisi bir veritabani sistemidir?",
+    "options": ["Photoshop", "PostgreSQL", "Figma", "Slack"],
+    "correctIndex": 1,
+    "category": "Teknoloji"
+  },
+  {
+    "id": "base-020",
+    "question": "Elektrigin birimi hangisidir?",
+    "options": ["Volt", "Metre", "Litre", "Gram"],
+    "correctIndex": 0,
+    "category": "Bilim"
+  },
+  {
+    "id": "base-021",
+    "question": "Turkiye hangi kitada yer alir?",
+    "options": ["Sadece Asya", "Sadece Avrupa", "Avrupa ve Asya", "Afrika"],
+    "correctIndex": 2,
+    "category": "Cografya"
+  },
+  {
+    "id": "base-022",
+    "question": "Asagidakilerden hangisi bir mevsim degildir?",
+    "options": ["Ilkbahar", "Yaz", "Sonbahar", "Ayaz"],
+    "correctIndex": 3,
+    "category": "Genel"
+  },
+  {
+    "id": "base-023",
+    "question": "Bir saatte kac dakika vardir?",
+    "options": ["30", "45", "60", "90"],
+    "correctIndex": 2,
+    "category": "Genel"
+  },
+  {
+    "id": "base-024",
+    "question": "Asagidakilerden hangisi bir JavaScript calistirma ortami olarak bilinir?",
+    "options": ["Node.js", "Django", "Laravel", "Rails"],
+    "correctIndex": 0,
+    "category": "Teknoloji"
+  },
+  {
+    "id": "base-025",
+    "question": "Turkiye Cumhuriyeti hangi yil ilan edilmistir?",
+    "options": ["1919", "1923", "1938", "1945"],
+    "correctIndex": 1,
+    "category": "Tarih"
+  },
+  {
+    "id": "base-026",
+    "question": "Asagidakilerden hangisi asal sayidir?",
+    "options": ["9", "15", "17", "21"],
+    "correctIndex": 2,
+    "category": "Matematik"
+  },
+  {
+    "id": "base-027",
+    "question": "Insan vucudunda kani pompalayan organ hangisidir?",
+    "options": ["Beyin", "Mide", "Kalp", "Akciger"],
+    "correctIndex": 2,
+    "category": "Biyoloji"
+  },
+  {
+    "id": "base-028",
+    "question": "Asagidakilerden hangisi bir sosyal medya platformudur?",
+    "options": ["TikTok", "Visual Studio Code", "Postman", "Docker"],
+    "correctIndex": 0,
+    "category": "Teknoloji"
+  },
+  {
+    "id": "base-029",
+    "question": "Dunya'nin uydusu hangisidir?",
+    "options": ["Mars", "Ay", "Gunes", "Saturn"],
+    "correctIndex": 1,
+    "category": "Astronomi"
+  },
+  {
+    "id": "base-030",
+    "question": "Asagidakilerden hangisi bir ulkedir?",
+    "options": ["Anadolu", "Ege", "Norvec", "Karadeniz"],
+    "correctIndex": 2,
+    "category": "Genel Kultur"
+  }
+]

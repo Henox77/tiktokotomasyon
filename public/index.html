@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Bilgi Yarışması - TikTok</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: '#8B5CF6',
+              bg: '#05040a'
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif']
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-bg text-white font-sans overflow-hidden select-none">
+    
+    <!-- Login Screen -->
+    <section id="loginScreen" class="fixed inset-0 flex flex-col items-center justify-center p-8 z-[100]">
+      <div class="absolute inset-0 bg-radial-glow pointer-events-none"></div>
+      <div class="mb-12 text-center relative z-10">
+        <h1 class="text-5xl font-black tracking-tighter mb-2 italic">MİLYONER</h1>
+        <p class="text-brand font-bold tracking-[0.3em] uppercase text-[10px] opacity-80">Canlı Yayın Otomasyonu</p>
+      </div>
+
+      <div class="w-full max-w-xs space-y-6 relative z-10">
+        <div class="bg-[#151225]/80 backdrop-blur-xl border border-white/5 rounded-[2rem] p-8 shadow-2xl">
+          <div class="space-y-4">
+            <div class="space-y-2">
+              <label class="text-[10px] font-black text-gray-400 uppercase ml-1 tracking-widest">TikTok Kullanıcı Adı</label>
+              <input id="usernameInput" type="text" placeholder="@kullanici_adi" class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 focus:outline-none focus:border-brand/50 transition-all text-lg font-bold" />
+            </div>
+            <button id="startBtn" class="w-full bg-brand hover:bg-brand/90 py-5 rounded-2xl font-black text-lg shadow-lg shadow-brand/30 transition-all active:scale-[0.98] uppercase tracking-tighter">
+              YAYINA BAĞLAN
+            </button>
+          </div>
+        </div>
+        <p class="text-center text-[10px] text-gray-500 font-bold uppercase tracking-widest opacity-50">v1.5.0 Premium Edition</p>
+      </div>
+    </section>
+
+    <!-- Main Game UI (9:16 Portrait) -->
+    <main id="gameScreen" class="fixed inset-0 hidden flex flex-col">
+      <div class="absolute inset-0 bg-radial-glow pointer-events-none"></div>
+      
+      <!-- Top Notifications Area (Followers) -->
+      <div id="notificationArea" class="fixed top-20 inset-x-0 flex flex-col items-center gap-2 pointer-events-none z-[60]">
+        <!-- Follower popups appear here -->
+      </div>
+
+      <!-- Top Bar -->
+      <header class="h-16 flex items-center justify-between px-6 border-b border-white/5 bg-black/40 relative z-[60]">
+        <div class="flex items-center gap-2">
+           <div class="w-8 h-8 bg-brand/20 rounded-lg flex items-center justify-center border border-brand/30">
+              <span class="text-brand font-black text-lg italic">M</span>
+           </div>
+           <h2 class="text-xs font-black uppercase tracking-[0.2em] text-gray-200">MİLYONER</h2>
+        </div>
+        <button id="settingsBtn" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 transition-all group">
+          <svg class="w-5 h-5 text-gray-400 group-hover:rotate-90 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+        </button>
+      </header>
+
+      <!-- Scrolling Ticker -->
+      <div class="h-8 bg-brand/10 border-b border-white/5 overflow-hidden flex items-center relative z-[50]">
+        <div id="tickerTrack" class="ticker-content whitespace-nowrap flex items-center gap-12 px-6">
+          <!-- Ticker items will be injected here -->
+        </div>
+      </div>
+
+      <!-- Main Content Area -->
+      <div class="flex-1 relative flex flex-col items-center justify-center px-6 pt-6 pb-20 overflow-hidden">
+        
+        <!-- Timer Section -->
+        <div class="relative mt-24 mb-12">
+          <div class="absolute inset-0 bg-brand/30 blur-[60px] rounded-full scale-150 opacity-20"></div>
+          <svg class="w-32 h-32 transform -rotate-90 relative z-10">
+            <circle class="text-white/5" stroke-width="8" stroke="currentColor" fill="transparent" r="60" cx="64" cy="64"/>
+            <circle id="timerCircle" class="text-brand transition-all duration-[50ms] ease-linear" stroke-width="8" stroke-dasharray="376.99" stroke-dashoffset="0" stroke-linecap="round" stroke="currentColor" fill="transparent" r="60" cx="64" cy="64" />
+          </svg>
+          <div id="countdown" class="absolute inset-0 flex items-center justify-center text-4xl font-black tabular-nums tracking-tighter z-20 italic">--</div>
+        </div>
+
+        <!-- Correct Answer Announcement -->
+        <div id="correctAnswerBox" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[280px] bg-brand border-4 border-white/20 rounded-[2.5rem] p-8 text-center shadow-[0_0_80px_rgba(139,92,246,0.6)] z-[100] opacity-0 scale-90 pointer-events-none transition-all duration-500">
+           <p class="text-[10px] font-black text-white/60 uppercase tracking-[0.3em] mb-2">DOĞRU CEVAP</p>
+           <h3 id="correctAnswerDisplay" class="text-2xl font-black text-white uppercase italic">A: CEVAP</h3>
+        </div>
+
+        <!-- Question Card -->
+        <div class="w-full max-w-sm space-y-4 relative z-[40]">
+          <div class="bg-[#1a162d]/60 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-10 text-center shadow-2xl relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none"></div>
+            <h2 id="questionText" class="text-xl font-black leading-tight tracking-tight min-h-[3rem] flex items-center justify-center">Soru yükleniyor...</h2>
+          </div>
+          
+          <!-- Options List -->
+        <!-- Hint Text -->
+        <div class="mt-8 mb-4 flex items-center gap-2 opacity-50">
+          <span id="roundTicker" class="text-[10px] font-black uppercase tracking-[0.3em] text-brand">Cevabı sohbete yazın</span>
+        </div>
+
+        <!-- Options List -->
+        <div id="optionsList" class="grid grid-cols-1 gap-3 w-full">
+          <!-- Options will be injected here -->
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="px-6 pb-12 grid grid-cols-2 gap-4 relative z-[40]">
+        <div class="bg-[#1a162d]/40 backdrop-blur-md rounded-[2rem] p-5 border border-white/5 flex flex-col gap-1 items-center justify-center">
+          <span class="text-[9px] font-black text-gray-500 uppercase tracking-[0.2em]">Cevaplayan</span>
+          <span id="answerCount" class="text-2xl font-black text-brand tabular-nums">0</span>
+        </div>
+        <div class="bg-[#1a162d]/40 backdrop-blur-md rounded-[2rem] p-5 border border-white/5 flex flex-col gap-1 items-center justify-center">
+          <span class="text-[9px] font-black text-gray-500 uppercase tracking-[0.2em]">Kategori</span>
+          <span id="categoryBadge" class="text-xs font-black truncate max-w-[100px] uppercase">--</span>
+        </div>
+      </div>
+
+      <!-- Winner Popup -->
+      <div id="winnerPopup" class="fixed top-32 left-1/2 -translate-x-1/2 z-[150] pointer-events-none opacity-0">
+        <div class="bg-[#1a162d]/95 backdrop-blur-3xl border-2 border-brand rounded-[3rem] p-8 flex flex-col items-center text-center shadow-[0_0_100px_rgba(139,92,246,0.4)] min-w-[320px]">
+          <div class="w-32 h-32 rounded-full border-4 border-brand p-1 mb-6 shadow-lg">
+            <img id="winnerAvatar" src="" class="w-full h-full rounded-full object-cover bg-gray-800" />
+          </div>
+          <p class="text-brand font-black text-xs uppercase tracking-[0.4em] mb-1">SORUYU BİLDİ!</p>
+          <h2 id="winnerName" class="text-3xl font-black tracking-tight mb-6">@kullanici</h2>
+          <div class="bg-white/10 px-6 py-3 rounded-2xl font-bold text-sm border border-white/5">
+             <span id="winnerAnswerLabel" class="text-brand mr-2">A:</span>
+             <span id="winnerAnswerText">Cevap Metni</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="fixed inset-0 bg-black/90 z-[200] hidden backdrop-blur-2xl flex items-center justify-center p-8">
+      <div class="w-full max-w-sm bg-[#1a162d] rounded-[3rem] border border-white/10 p-10 shadow-3xl">
+        <div class="flex justify-between items-center mb-10">
+          <h3 class="text-xl font-black tracking-tighter uppercase italic">AYARLAR</h3>
+          <button id="settingsCloseBtn" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-all">✕</button>
+        </div>
+        
+        <div class="space-y-6">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label class="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Soru (Sn)</label>
+              <input id="roundDurationInput" type="number" value="20" class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 focus:outline-none focus:border-brand/50 font-bold" />
+            </div>
+            <div class="space-y-2">
+              <label class="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Ara (Sn)</label>
+              <input id="breakDurationInput" type="number" value="7" class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 focus:outline-none focus:border-brand/50 font-bold" />
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Slider Yazısı</label>
+            <textarea id="tickerInput" rows="2" class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 focus:outline-none focus:border-brand/50 font-bold text-xs leading-relaxed resize-none">SORUYU İLK DOĞRU BİLEN KAZANIR! • TAKİP EDENLER EKRANDA ÇIKAR! • HIZLI OLAN KAZANIR!</textarea>
+          </div>
+          <button id="applySettingsBtn" class="w-full bg-brand py-5 rounded-[1.5rem] font-black shadow-lg shadow-brand/20 transition-all active:scale-95 uppercase tracking-tighter">DEĞİŞİKLİKLERİ KAYDET</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Popup -->
+    <div id="errorPopup" class="fixed inset-0 flex items-center justify-center bg-black/90 z-[300] hidden backdrop-blur-md">
+      <div class="mx-6 w-full max-w-xs rounded-[2.5rem] bg-[#1a162d] border border-white/10 p-10 text-center shadow-3xl">
+        <div class="w-16 h-16 bg-red-500/20 text-red-500 rounded-full flex items-center justify-center mx-auto mb-8">✕</div>
+        <h3 class="text-xl font-black mb-2 uppercase italic tracking-tighter">HATA</h3>
+        <p id="errorMessage" class="text-gray-400 text-sm leading-relaxed mb-8">Hata detayı.</p>
+        <button id="errorCloseBtn" class="w-full bg-white/5 hover:bg-white/10 py-4 rounded-2xl font-bold transition-all">Tamam</button>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
