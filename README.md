@@ -15,7 +15,7 @@ Sorular projenin içindeki `src/data/baseQuestions.json` dosyasında tutuluyor. 
 ## Kurulum ve Çalıştırma
 1.  Node.js bilgisayarınızda yüklü olmalı.
 2.  Klasör içinde terminal açıp `npm install` yazarak paketleri kurun.
-3.  `.env.example` dosyasının adını `.env` yapın ve içindeki `TIKTOK_SESSION_ID` kısmını doldurun.
+3.  `.env` içindeki `TIKTOK_SESSION_ID` kısmını doldurun.
 
 **TikTok Session ID Nasıl Alınır?**
 *   Chrome'dan TikTok'a girin, F12'ye basın.
